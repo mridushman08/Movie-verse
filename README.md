@@ -25,8 +25,8 @@ MongoDB & Mongoose — NoSQL database & object modeling
 JWT (JSON Web Tokens) — Stateless route protection
 Bcrypt.js — Password hashing
 
-### **Frontend**
-* **HTML5**, **CSS3** (High-contrast theme), & **Vanilla JavaScript (ES6+)**
+Frontend
+HTML5**, CSS3 (High-contrast theme), & Vanilla JavaScript (ES6+)
 
 ---
 
@@ -65,9 +65,9 @@ Make sure you have installed:
 * [Git](https://git-scm.com/)
 * A [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) account (or local MongoDB running)
 
-### Setup Steps
+Setup Steps
 
-1. **Clone the repository:**
+1. Clone the repository:
 ```bash
 git clone [https://github.com/YOUR_USERNAME/movie-verse.git](https://github.com/YOUR_USERNAME/movie-verse.git)
 cd movie-verse
