@@ -1,5 +1,7 @@
 const express = require('express');
-const Movie = require('../models/Movie');
+
+// Updated to match lowercase file naming (e.g., models/movie.js)
+const Movie = require('../models/movie');
 
 const router = express.Router();
 
@@ -27,7 +29,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-
+// @route   POST /api/movies
 router.post('/', async (req, res) => {
   try {
     const movie = await Movie.create(req.body);
