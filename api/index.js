@@ -8,10 +8,15 @@ dotenv.config();
 
 const app = express();
 
-// Middleware to ensure DB is connected on every request
+// Middleware to ensure DB connection is ready on every serverless invocation
 app.use(async (req, res, next) => {
-  await connectDB();
-  next();
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('Database Connection Error:', err);
+    res.status(500).json({ error: 'Database connection failed' });
+  }
 });
 
 app.use(cors());
@@ -23,12 +28,13 @@ app.use('/api/movies', require('../routes/movieRoutes'));
 app.use('/api/watchlist', require('../routes/watchlistRoutes'));
 app.use('/api/reviews', require('../routes/reviewRoutes'));
 
-// Serve Static Frontend Assets
+// Serve Static Assets from the public directory
 app.use(express.static(path.join(__dirname, '../public')));
 
-app.get('*', (req, res) => {
+// Fallback route to serve the main HTML page for non-API requests
+app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-// Export Express App for Vercel Serverless Function
+// Export Express App as a Vercel Serverless Function
 module.exports = app;
