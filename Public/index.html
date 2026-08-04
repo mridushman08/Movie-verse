@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIEVERSE // EDITORIAL CINEMA HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Kinetic Marquee Banner -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span>🎬 MOVIEVERSE ARCHIVE</span>
+            <span>★ 50+ CURATED TITLES</span>
+            <span>⚡ EXPLORE NEW RELEASES</span>
+            <span>🍿 CREATE YOUR WATCHLIST</span>
+            <span>🎬 MOVIEVERSE ARCHIVE</span>
+            <span>★ 50+ CURATED TITLES</span>
+            <span>⚡ EXPLORE NEW RELEASES</span>
+            <span>🍿 CREATE YOUR WATCHLIST</span>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="editorial-header">
+        <div class="nav-container">
+            <a href="#" class="brand-title" onclick="switchSection('home')">
+                <span class="brand-badge">MV</span> MOVIE<span class="acid-text">VERSE</span>
+            </a>
+
+            <div class="editorial-search">
+                <input type="text" id="searchInput" placeholder="Search archive (e.g., Sci-Fi, Action, 2026)...">
+                <button class="search-btn">⚡</button>
+            </div>
+
+            <div class="nav-actions">
+                <div id="loggedOutNav">
+                    <button class="btn-neo btn-outline" onclick="showAuthModal('login')">SIGN IN</button>
+                    <button class="btn-neo btn-acid" onclick="showAuthModal('register')">JOIN HUB</button>
+                </div>
+                <div id="loggedInNav" style="display: none;" class="user-nav">
+                    <button class="btn-neo btn-outline" onclick="switchSection('home')">HOME</button>
+                    <button class="btn-neo btn-outline" onclick="switchSection('browse')">CATALOG</button>
+                    <button class="btn-neo btn-acid" onclick="switchSection('watchlist')">
+                        WATCHLIST [<span id="watchlistCount">0</span>]
+                    </button>
+                    <button class="btn-neo btn-pink" id="userBadgeName" onclick="switchSection('profile')">PROFILE</button>
+                    <button class="btn-neo btn-outline" onclick="logout()">EXIT</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- AUTHENTICATION / LANDING HERO -->
+    <section id="authSection" class="editorial-hero">
+        <div class="hero-bento">
+            <!-- Left Hero Feature -->
+            <div class="bento-card hero-main">
+                <span class="brutalist-tag">VOL. 2026 ISSUE</span>
+                <h1 class="hero-display-title">CURATED <br><span class="acid-text">CINEMATIC</span> ARCHIVE.</h1>
+                <p class="hero-lead">Rate, collect, and review movies in an ultra-modern, high-contrast digital sanctuary built for real film lovers.</p>
+                <div class="hero-stats-row">
+                    <div class="mini-stat"><h3>50+</h3><span>HANDPICKED</span></div>
+                    <div class="mini-stat"><h3>4.9★</h3><span>COMMUNITY RATING</span></div>
+                    <div class="mini-stat"><h3>100%</h3><span>FREE ARCHIVE</span></div>
+                </div>
+            </div>
+
+            <!-- Right Auth Form Card -->
+            <div class="bento-card hero-auth-box">
+                <div id="loginCard">
+                    <h2 class="section-title">SIGN IN</h2>
+                    <p class="section-sub">Enter credentials to unlock reviews & watchlist</p>
+                    <form id="loginForm">
+                        <div class="neo-field">
+                            <label>USERNAME</label>
+                            <input type="text" id="loginUsername" placeholder="cinema_guru" required>
+                        </div>
+                        <div class="neo-field">
+                            <label>PASSWORD</label>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+                        <p id="loginError" class="error-msg"></p>
+                        <button type="submit" class="btn-neo btn-acid full-width">ENTER HUB →</button>
+                    </form>
+                    <p class="auth-switch">No account? <a onclick="toggleAuthMode('register')">Create one here</a></p>
+                </div>
+
+                <div id="registerCard" style="display: none;">
+                    <h2 class="section-title">JOIN ARCHIVE</h2>
+                    <p class="section-sub">Start building your curated collection</p>
+                    <form id="registerForm">
+                        <div class="neo-field">
+                            <label>FULL NAME</label>
+                            <input type="text" id="regFullName" placeholder="Mridu" required>
+                        </div>
+                        <div class="neo-field">
+                            <label>USERNAME</label>
+                            <input type="text" id="regUsername" placeholder="mridu" required>
+                        </div>
+                        <div class="neo-field">
+                            <label>PASSWORD</label>
+                            <input type="password" id="regPassword" placeholder="••••••••" required>
+                        </div>
+                        <p id="registerError" class="error-msg"></p>
+                        <button type="submit" class="btn-neo btn-pink full-width">REGISTER NOW →</button>
+                    </form>
+                    <p class="auth-switch">Already a member? <a onclick="toggleAuthMode('login')">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN APP CONTENT -->
+    <main id="appDashboard" class="main-wrapper" style="display: none;">
+        
+        <!-- HOME SECTION -->
+        <section id="homeSection" class="tab-section active">
+            <!-- Featured Spotlight Bento -->
+            <div class="spotlight-bento">
+                <div class="spotlight-cover">
+                    <img id="spotlightImg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&auto=format&fit=crop&q=80" alt="Dhurandhar 2">
+                </div>
+                <div class="spotlight-info">
+                    <span class="brutalist-tag acid-bg">#1 TRENDING RELEASE</span>
+                    <h1 id="spotlightTitle" class="spotlight-head">DHURANDHAR 2</h1>
+                    <p id="spotlightMeta" class="spotlight-sub">2026 • 2h 35m • ACTION / THRILLER • ★ 9.1</p>
+                    <p id="spotlightDesc" class="spotlight-text">The saga continues in Dhundhar 2. High-octane action, gripping suspense, and intense drama collide as dynamic forces face their biggest cinematic showdown yet.</p>
+                    <div class="spotlight-btns">
+                        <button class="btn-neo btn-acid" onclick="openReviewModal(1)">★ RATE FILM</button>
+                        <button class="btn-neo btn-outline" id="spotlightWatchlistBtn" onclick="toggleWatchlist(1)">+ WATCHLIST</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="editorial-filters">
+                <button class="filter-btn active" onclick="filterGenre('All')">ALL TITLES</button>
+                <button class="filter-btn" onclick="filterGenre('Action')">ACTION</button>
+                <button class="filter-btn" onclick="filterGenre('Sci-Fi')">SCI-FI</button>
+                <button class="filter-btn" onclick="filterGenre('Drama')">DRAMA</button>
+                <button class="filter-btn" onclick="filterGenre('Crime')">CRIME</button>
+                <button class="filter-btn" onclick="filterGenre('Animation')">ANIMATION</button>
+            </div>
+
+            <div class="section-bar">
+                <h2>CURATED SELECTION</h2>
+                <span class="link-btn" onclick="switchSection('browse')">BROWSE ALL 50 →</span>
+            </div>
+
+            <div class="bento-grid" id="topPicksGrid"></div>
+        </section>
+
+        <!-- BROWSE SECTION -->
+        <section id="browseSection" class="tab-section">
+            <div class="section-bar">
+                <h2>FULL CATALOG [<span id="movieCountTag">50</span> TITLES]</h2>
+            </div>
+            <div class="bento-grid" id="browseGrid"></div>
+        </section>
+
+        <!-- WATCHLIST SECTION -->
+        <section id="watchlistSection" class="tab-section">
+            <div class="section-bar">
+                <h2>MY WATCHLIST ARCHIVE</h2>
+            </div>
+            <div class="bento-grid" id="watchlistGrid"></div>
+            <div id="emptyWatchlist" class="empty-box" style="display:none;">
+                <p>YOUR WATCHLIST IS EMPTY. EXPLORE THE CATALOG AND ADD MOVIES.</p>
+            </div>
+        </section>
+
+        <!-- PROFILE SECTION -->
+        <section id="profileSection" class="tab-section">
+            <div class="profile-bento">
+                <div class="profile-avatar-box" id="avatarLetter">M</div>
+                <div>
+                    <h2 id="profileName" class="profile-title">Mridu</h2>
+                    <p class="acid-text" id="profileUsername">@mridu</p>
+                </div>
+            </div>
+            <div class="section-bar">
+                <h2>SUBMITTED REVIEWS & RATINGS</h2>
+            </div>
+            <div id="userReviewsList" class="reviews-container"></div>
+        </section>
+    </main>
+
+    <!-- REVIEW MODAL -->
+    <div id="reviewModal" class="neo-modal-overlay">
+        <div class="neo-modal-card">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 class="modal-title">RATE <span id="modalMovieTitle" class="acid-text"></span></h3>
+            
+            <div class="star-selector" id="starContainer">
+                <span class="star-btn" data-val="1">★</span>
+                <span class="star-btn" data-val="2">★</span>
+                <span class="star-btn" data-val="3">★</span>
+                <span class="star-btn" data-val="4">★</span>
+                <span class="star-btn" data-val="5">★</span>
+            </div>
+
+            <div class="neo-field">
+                <label>YOUR REVIEW / NOTES</label>
+                <textarea id="reviewText" rows="4" placeholder="Write your thoughts on cinematography, story, music..."></textarea>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn-neo btn-outline" onclick="closeModal()">CANCEL</button>
+                <button class="btn-neo btn-acid" onclick="submitReview()">SAVE REVIEW</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="test.js"></script>
+</body>
+</html>
