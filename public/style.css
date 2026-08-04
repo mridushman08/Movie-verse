@@ -1,0 +1,608 @@
+/* ==========================================================================
+   THEME VARIABLES & BRUTALIST RESET
+   ========================================================================== */
+:root {
+  --bg-black: #080808;
+  --bg-card: #121214;
+  --bg-surface: #1a1a1e;
+  --border-color: #2e2e36;
+  --text-main: #f4f4f6;
+  --text-muted: #8e8e9a;
+  
+  --acid-lime: #ccff00;
+  --hot-pink: #ff007f;
+  --electric-blue: #00e5ff;
+  
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --border-brutal: 2px solid #ffffff;
+  --shadow-brutal: 4px 4px 0px #000000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & ACCENTS
+   ========================================================================== */
+.acid-text {
+  color: var(--acid-lime);
+}
+
+.acid-bg {
+  background-color: var(--acid-lime) !important;
+  color: #000 !important;
+}
+
+.brutalist-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--hot-pink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  border: 1px solid #000;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   KINETIC MARQUEE BANNER
+   ========================================================================== */
+.marquee-wrapper {
+  background: var(--acid-lime);
+  color: #000;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-bottom: 2px solid #000;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee-content span {
+  margin-right: 40px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   NAVIGATION HEADER
+   ========================================================================== */
+.editorial-header {
+  background: var(--bg-black);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem 2rem;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  background: #fff;
+  color: #000;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 0.9rem;
+}
+
+.editorial-search {
+  display: flex;
+  flex: 1;
+  max-width: 480px;
+}
+
+.editorial-search input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 10px 16px;
+  font-family: var(--font-body);
+  outline: none;
+}
+
+.editorial-search input:focus {
+  border-color: var(--acid-lime);
+}
+
+.search-btn {
+  background: var(--acid-lime);
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   BUTTONS (NEO-BRUTALIST)
+   ========================================================================== */
+.btn-neo {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 10px 18px;
+  border: 1px solid #fff;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+  background: transparent;
+  color: #fff;
+}
+
+.btn-neo:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0px #fff;
+}
+
+.btn-acid {
+  background: var(--acid-lime);
+  color: #000;
+  border-color: var(--acid-lime);
+}
+
+.btn-pink {
+  background: var(--hot-pink);
+  color: #fff;
+  border-color: var(--hot-pink);
+}
+
+.btn-outline {
+  border-color: var(--border-color);
+}
+
+.btn-outline:hover {
+  border-color: #fff;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* ==========================================================================
+   HERO / AUTHENTICATION SECTION
+   ========================================================================== */
+.editorial-hero {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.hero-bento {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2.5rem;
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 1;
+  margin: 1.5rem 0;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 540px;
+  margin-bottom: 2rem;
+}
+
+.hero-stats-row {
+  display: flex;
+  gap: 30px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.mini-stat h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--electric-blue);
+}
+
+.mini-stat span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Auth Forms */
+.hero-auth-box {
+  background: var(--bg-surface);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.neo-field {
+  margin-bottom: 15px;
+}
+
+.neo-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.neo-field input, .neo-field textarea {
+  width: 100%;
+  background: var(--bg-black);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 10px;
+  font-family: var(--font-body);
+}
+
+.auth-switch {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 15px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--acid-lime);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.error-msg {
+  color: var(--hot-pink);
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+/* ==========================================================================
+   APP DASHBOARD & BENTO GRID
+   ========================================================================== */
+.main-wrapper {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.tab-section {
+  display: none;
+}
+
+.tab-section.active {
+  display: block;
+}
+
+.spotlight-bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.spotlight-cover img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.spotlight-info {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spotlight-head {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin: 10px 0 5px 0;
+}
+
+.spotlight-sub {
+  color: var(--acid-lime);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.spotlight-text {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.spotlight-btns {
+  display: flex;
+  gap: 10px;
+}
+
+/* Filtering & Headers */
+.editorial-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.section-bar h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.link-btn {
+  color: var(--acid-lime);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Bento Movie Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.movie-card:hover {
+  border-color: var(--acid-lime);
+  transform: translateY(-4px);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.movie-details {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.movie-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.movie-meta {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-bottom: 12px;
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 5px;
+}
+
+.card-actions .btn-neo {
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  flex: 1;
+}
+
+/* Empty State */
+.empty-box {
+  padding: 4rem;
+  text-align: center;
+  border: 1px dashed var(--border-color);
+  color: var(--text-muted);
+}
+
+/* Profile Section */
+.profile-bento {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar-box {
+  width: 70px;
+  height: 70px;
+  background: var(--hot-pink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.reviews-container {
+  display: grid;
+  gap: 15px;
+}
+
+.review-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1.2rem;
+}
+
+.review-item h4 {
+  color: var(--acid-lime);
+  font-family: var(--font-display);
+}
+
+/* ==========================================================================
+   MODAL OVERLAY
+   ========================================================================== */
+.neo-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.neo-modal-card {
+  background: var(--bg-surface);
+  border: 2px solid #fff;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: 8px 8px 0px var(--hot-pink);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px; right: 15px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  margin-bottom: 1.5rem;
+}
+
+.star-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.star-btn {
+  font-size: 2rem;
+  color: var(--border-color);
+  cursor: pointer;
+  transition: color 0.1s;
+}
+
+.star-btn.active, .star-btn:hover {
+  color: var(--acid-lime);
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+/* Responsive Overrides */
+@media (max-width: 900px) {
+  .hero-bento, .spotlight-bento {
+    grid-template-columns: 1fr;
+  }
+  .editorial-header {
+    padding: 1rem;
+  }
+  .nav-container {
+    flex-wrap: wrap;
+  }
+  .editorial-search {
+    order: 3;
+    max-width: 100%;
+  }
+}
