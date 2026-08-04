@@ -1,5 +1,5 @@
 const express = require('express');
-const User = require('../models/User');
+const User = require('../models/user'); // Fixed to lowercase 'user'
 const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();

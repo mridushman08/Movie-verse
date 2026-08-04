@@ -1,6 +1,6 @@
 const express = require('express');
-const Review = require('../models/Review');
-const Movie = require('../models/Movie');
+const Review = require('../models/review'); 
+const Movie = require('../models/movie');   
 const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
