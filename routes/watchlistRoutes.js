@@ -1,6 +1,6 @@
 const express = require('express');
-const User = require('../models/user'); // Fixed to lowercase 'user'
-const { protect } = require('../middleware/authMiddleware');
+const User = require('../models/user');
+const { protect } = require('../middlewares/authMiddleware'); // Updated to plural 'middlewares'
 
 const router = express.Router();
 

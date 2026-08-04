@@ -1,7 +1,7 @@
 const express = require('express');
 const Review = require('../models/review'); 
 const Movie = require('../models/movie');   
-const { protect } = require('../middleware/authMiddleware');
+const { protect } = require('../middlewares/authMiddleware'); // Updated to plural 'middlewares'
 
 const router = express.Router();
 
