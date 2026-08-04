@@ -2,8 +2,7 @@ Here is a comprehensive, modern **`README.md`** tailored specifically for your *
 
 Simply create a file named `README.md` in the root of your project and paste this content:
 
-```markdown
-# 🎬 MovieVerse — Curated Cinematic Archive
+ 🎬 MovieVerse — Curated Cinematic Archive
 
 ![MovieVerse Banner](https://img.shields.io/badge/Status-Live-brightgreen) ![License](https://img.shields.io/badge/License-MIT-blue) ![Node.js](https://img.shields.io/badge/Node.js-v18%2B-green) ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-emerald) ![Vercel](https://img.shields.io/badge/Vercel-Deployed-black)
 
@@ -11,24 +10,24 @@ MovieVerse is an ultra-modern, high-contrast digital sanctuary built for movie l
 
 ---
 
-## ✨ Features
+✨ Features
 
-- 🔐 **User Authentication**: Secure signup and login powered by JSON Web Tokens (JWT) and `bcryptjs`.
-- 🍿 **Curated Movie Archive**: Browse, search, and filter a collection of 50+ handpicked cinematic titles.
-- 📝 **Interactive Reviews & Ratings**: Submit reviews with automatic, dynamic recalculation of movie average ratings.
-- 📌 **Personal Watchlist**: Instantly toggle movies into or out of your saved watchlist.
-- 🎨 **Sleek Cyberpunk/Dark Mode UI**: Fast, responsive static frontend served directly via Express.
-- ☁️ **Production-Ready Deployment**: Configured for seamless serverless execution on **Vercel** with **MongoDB Atlas**.
+- 🔐 User Authentication: Secure signup and login powered by JSON Web Tokens (JWT) and `bcryptjs`.
+- 🍿 Curated Movie Archive: Browse, search, and filter a collection of 50+ handpicked cinematic titles.
+- 📝 Interactive Reviews & Ratings: Submit reviews with automatic, dynamic recalculation of movie average ratings.
+- 📌 Personal Watchlist: Instantly toggle movies into or out of your saved watchlist.
+- 🎨 Sleek Cyberpunk/Dark Mode UI: Fast, responsive static frontend served directly via Express.
+- ☁️ Production-Ready Deployment: Configured for seamless serverless execution on Vercel with MongoDB Atlas.
 
 ---
 
-## 🛠️ Tech Stack
+🛠️ Tech Stack
 
-### **Backend**
-* **Node.js** & **Express.js** — RESTful API & static asset hosting
-* **MongoDB** & **Mongoose** — NoSQL database & object modeling
-* **JWT (JSON Web Tokens)** — Stateless route protection
-* **Bcrypt.js** — Password hashing
+Backend
+Node.js & Express.js — RESTful API & static asset hosting
+MongoDB & Mongoose — NoSQL database & object modeling
+JWT (JSON Web Tokens) — Stateless route protection
+Bcrypt.js — Password hashing
 
 ### **Frontend**
 * **HTML5**, **CSS3** (High-contrast theme), & **Vanilla JavaScript (ES6+)**
@@ -60,13 +59,9 @@ movie-verse/
 ├── vercel.json               # Serverless deployment configuration
 └── package.json              # Project dependencies
 
-```
+Getting Started Locally
 
----
-
-## 🚀 Getting Started Locally
-
-### Prerequisites
+ Prerequisites
 
 Make sure you have installed:
 
