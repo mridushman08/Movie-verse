@@ -1,7 +1,3 @@
-Here is a comprehensive, modern **`README.md`** tailored specifically for your **MovieVerse** project. It showcases your sleek tech stack, features, API routes, setup steps, and deployment details.
-
-Simply create a file named `README.md` in the root of your project and paste this content:
-
  🎬 MovieVerse — Curated Cinematic Archive
 
 ![MovieVerse Banner](https://img.shields.io/badge/Status-Live-brightgreen) ![License](https://img.shields.io/badge/License-MIT-blue) ![Node.js](https://img.shields.io/badge/Node.js-v18%2B-green) ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-emerald) ![Vercel](https://img.shields.io/badge/Vercel-Deployed-black)
